@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квест-кімната: жарт дня</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<main class="kartka">
+    <nav class="menyu">
+        <a href="/">Запис на гру</a>
+        <a href="/zharty" class="aktyvna">Жарт дня</a>
+        <a href="/tablytsya">Таблиця (API)</a>
+    </nav>
+    <p class="pidzagolovok">Квест-кімната</p>
+    <h1>Жарт <span class="akcent">дня</span></h1>
+    <p class="opys">Поки команда шукає ключ, ось випадковий жарт з файлу zharty.txt.</p>
+
+    <!-- Сюди JavaScript вставить випадковий жарт -->
+    <p class="zhart" id="zhart">Завантаження...</p>
+
+    <button id="knopka-zhart">Ще жарт</button>
+</main>
+
+<script>
+    // Завантажуємо файл з жартами через XMLHttpRequest і показуємо випадковий
+    function pokazatyZhart() {
+        var xhttp = new XMLHttpRequest();
+
+        xhttp.onreadystatechange = function () {
+            // readyState 4 — відповідь отримано, status 200 — без помилок
+            if (this.readyState == 4 && this.status == 200) {
+                // Ділимо текст на рядки і прибираємо порожні
+                var zharty = this.responseText.split('\n').filter(function (ryadok) {
+                    return ryadok.trim() !== '';
+                });
+
+                // Обираємо випадковий номер жарту
+                var nomer = Math.floor(Math.random() * zharty.length);
+                document.getElementById('zhart').textContent = zharty[nomer];
+            } else if (this.readyState == 4) {
+                document.getElementById('zhart').textContent = 'Не вдалося завантажити жарти.';
+            }
+        };
+
+        xhttp.open('GET', '/static/zharty.txt', true);
+        xhttp.send();
+    }
+
+    // Жарт при відкритті сторінки і після натискання кнопки
+    pokazatyZhart();
+    document.getElementById('knopka-zhart').onclick = pokazatyZhart;
+</script>
+
+</body>
+</html>

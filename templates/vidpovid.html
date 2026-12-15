@@ -1,0 +1,31 @@
+<!-- Це лише шматок HTML: jQuery вставляє його в блок #vidpovid на сторінці анкети -->
+{% if pomylky %}
+
+    <!-- Показуємо помилки, якщо форму заповнено неправильно -->
+    <p class="pidzagolovok">Двері зачинені</p>
+    <ul class="pomylky">
+        {% for pomylka in pomylky %}
+            <li>{{ pomylka }}</li>
+        {% endfor %}
+    </ul>
+
+{% else %}
+
+    <!-- Jinja автоматично екранує всі змінні, тому введений HTML-код не виконається -->
+    <div class="uspikh">
+        <p class="pidzagolovok">{{ imya }}, запис підтверджено</p>
+        <h1>«<span class="akcent">{{ kvest.nazva }}</span>»</h1>
+
+        <p class="pidtverdzhennya">
+            Вашу команду записано на квест «{{ kvest.nazva }}»,
+            {{ format_gry }}, рівень «{{ skladnist }}», {{ komanda }}.
+        </p>
+        <p class="opys">{{ kvest.opys }}</p>
+
+        <p class="chas">
+            Дата й час реєстрації: <strong>{{ data_chas }}</strong>
+        </p>
+        <p class="fajl">Анкету збережено у файл survey/{{ imya_faylu }}</p>
+    </div>
+
+{% endif %}

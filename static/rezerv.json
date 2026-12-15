@@ -1,0 +1,12 @@
+[
+    { "name": "Luke Skywalker", "affiliation": "Rebel Alliance" },
+    { "name": "Darth Vader", "affiliation": "Galactic Empire" },
+    { "name": "Leia Organa", "affiliation": "Rebel Alliance" },
+    { "name": "Han Solo", "affiliation": "Rebel Alliance" },
+    { "name": "Boba Fett", "affiliation": "Bounty Hunters" },
+    { "name": "Obi-Wan Kenobi", "affiliation": "Jedi Order" },
+    { "name": "Yoda", "affiliation": "Jedi Order" },
+    { "name": "Palpatine", "affiliation": "Galactic Empire" },
+    { "name": "Chewbacca", "affiliation": "Rebel Alliance" },
+    { "name": "Jabba the Hutt", "affiliation": "Hutt Clan" }
+]

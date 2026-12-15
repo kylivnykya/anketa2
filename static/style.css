@@ -1,0 +1,292 @@
+/* ===== Кольори: темний смарагд і золото ===== */
+:root {
+    --zoloto: #d4af37;          /* золото */
+    --zoloto-svitle: #f5d77a;   /* світле золото */
+    --smarahd: #0f5c45;         /* смарагдовий */
+    --smarahd-svitlyj: #4fc49a; /* світлий смарагд */
+    --fon: #04140f;             /* дуже темний смарагдовий фон */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 16px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: #e4e6df;
+    /* Смарагдове світіння зверху, ніби від лампи в темній кімнаті */
+    background: radial-gradient(ellipse at top, #0f4535 0%, var(--fon) 65%) fixed;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* ===== Основна картка (як двері квест-кімнати) ===== */
+.kartka {
+    width: 100%;
+    max-width: 680px;
+    padding: 40px 32px;
+    border: 1px solid var(--zoloto);
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(15, 92, 69, 0.35), rgba(4, 20, 15, 0.6));
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(212, 175, 55, 0.06);
+}
+
+/* Ключ або замок угорі картки */
+.zamok {
+    text-align: center;
+    font-size: 54px;
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.6));
+    animation: myhannya 3s ease-in-out infinite;  /* ледь помітно мерехтить */
+}
+
+@keyframes myhannya {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.6; }
+}
+
+.pidzagolovok {
+    margin: 10px 0;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--smarahd-svitlyj);
+}
+
+h1 {
+    margin: 0 0 16px;
+    text-align: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(28px, 5vw, 44px);
+}
+
+.akcent {
+    font-style: italic;
+    color: var(--zoloto-svitle);
+    text-shadow: 0 0 25px var(--zoloto);
+}
+
+.opys {
+    text-align: center;
+    font-weight: 300;
+    color: #a9c4b8;
+    margin-bottom: 30px;
+}
+
+/* ===== Поля форми ===== */
+.pole {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: var(--zoloto-svitle);
+}
+
+.pole input {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #e4e6df;
+    background: rgba(4, 20, 15, 0.6);
+    border: 1px solid #1d5a47;
+    border-radius: 10px;
+}
+
+.pole input:focus {
+    outline: none;
+    border-color: var(--zoloto);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* ===== Питання ===== */
+.pytannya {
+    margin: 0 0 22px;
+    padding: 18px 20px;
+    border: 1px solid #1d5a47;
+    border-radius: 14px;
+}
+
+.pytannya legend {
+    padding: 0 8px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    color: var(--zoloto-svitle);
+}
+
+.variant {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.variant:hover {
+    background: rgba(79, 196, 154, 0.1);
+}
+
+.variant input {
+    accent-color: var(--zoloto);   /* золоті радіокнопки */
+}
+
+/* ===== Кнопки ===== */
+button,
+.knopka {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 0;
+    padding: 14px 30px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--fon);
+    background: var(--zoloto);
+    border: 1px solid var(--zoloto);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+button:hover,
+.knopka:hover {
+    background: transparent;
+    color: var(--zoloto-svitle);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+/* ===== Сторінка підтвердження ===== */
+.rezultat {
+    text-align: center;
+}
+
+.pidtverdzhennya {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #e4e6df;
+}
+
+.chas {
+    margin-top: 24px;
+    color: #a9ada4;
+}
+
+.chas strong {
+    color: var(--zoloto-svitle);
+}
+
+.fajl {
+    font-size: 13px;
+    color: #6f9485;
+    margin-bottom: 24px;
+}
+
+.pomylky {
+    text-align: left;
+    color: #ff9b9b;
+}
+
+/* ===== Телефон ===== */
+@media (max-width: 600px) {
+    .kartka {
+        padding: 28px 18px;
+    }
+}
+
+/* ===== ЛР7: меню між сторінками ===== */
+.menyu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 26px;
+    font-size: 14px;
+}
+
+.menyu a {
+    color: var(--smarahd-svitlyj);
+    text-decoration: none;
+}
+
+.menyu a:hover,
+.menyu a.aktyvna {
+    color: var(--zoloto-svitle);
+}
+
+/* ===== ЛР7: блок з жартом ===== */
+.zhart {
+    min-height: 90px;
+    margin: 0 0 24px;
+    padding: 26px 24px;
+    text-align: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--zoloto-svitle);
+    border: 1px dashed var(--zoloto);
+    border-radius: 14px;
+    background: rgba(4, 20, 15, 0.5);
+}
+
+/* ===== ЛР7: блок з відповіддю сервера на тій самій сторінці ===== */
+#vidpovid {
+    display: none;   /* з'являється після відповіді сервера */
+    margin-top: 28px;
+    padding: 26px 20px;
+    text-align: center;
+    border: 1px solid var(--zoloto);
+    border-radius: 14px;
+    background: rgba(15, 92, 69, 0.25);
+}
+
+/* ===== ЛР7: динамічна таблиця ===== */
+.knopky {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.knopky button {
+    margin: 0;
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+.status {
+    text-align: center;
+    font-size: 13px;
+    color: #6f9485;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #1d5a47;
+}
+
+th {
+    font-weight: 500;
+    color: var(--zoloto-svitle);
+}
+
+tr:hover td {
+    background: rgba(79, 196, 154, 0.08);
+}

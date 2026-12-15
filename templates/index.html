@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квест-кімната: запис на гру</title>
+
+    <!-- Шрифти Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+    <!-- Підключення стилів з папки static -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Підключення бібліотеки jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<main class="kartka">
+    <nav class="menyu">
+        <a href="/" class="aktyvna">Запис на гру</a>
+        <a href="/zharty">Жарт дня</a>
+        <a href="/tablytsya">Таблиця (API)</a>
+    </nav>
+    <p class="pidzagolovok">Квест-кімната</p>
+    <h1>Запис на <span class="akcent">гру</span></h1>
+    <p class="opys">Оберіть квест, заповніть анкету, і двері відчиняться саме для вашої команди.</p>
+
+    <!-- Форма надсилається на /submit через jQuery (AJAX), без перезавантаження -->
+    <form id="anketa" action="/submit" method="post">
+
+        <!-- Ім'я респондента -->
+        <label class="pole">
+            Ваше ім'я
+            <input type="text" name="imya" required maxlength="50" placeholder="Наприклад, Інна">
+        </label>
+
+        <!-- Email респондента -->
+        <label class="pole">
+            Ваш email
+            <input type="email" name="email" required maxlength="100" placeholder="name@gmail.com">
+        </label>
+
+        <!-- Виводимо всі питання в циклі (синтаксис шаблонів Jinja) -->
+        {% for kluch, pytannya_dani in pytannya.items() %}
+            <fieldset class="pytannya">
+                <legend>{{ loop.index }}. {{ pytannya_dani.tekst }}</legend>
+
+                {% for znachennya, tekst_variantu in pytannya_dani.varianty.items() %}
+                    <label class="variant">
+                        <input type="radio" name="{{ kluch }}" value="{{ znachennya }}" required>
+                        <span>{{ tekst_variantu }}</span>
+                    </label>
+                {% endfor %}
+            </fieldset>
+        {% endfor %}
+
+        <button type="submit">Записатися на квест</button>
+    </form>
+
+    <!-- Сюди jQuery вставить відповідь сервера -->
+    <div id="vidpovid"></div>
+</main>
+
+<script>
+    // Коли сторінка завантажилась
+    $(document).ready(function () {
+
+        // Перехоплюємо надсилання форми
+        $('#anketa').on('submit', function (podiya) {
+            podiya.preventDefault(); // забороняємо звичайне перезавантаження сторінки
+
+            var knopka = $(this).find('button');
+            knopka.prop('disabled', true).text('Надсилаємо...');
+
+            // AJAX-запит методом POST
+            $.ajax({
+                url: '/submit',
+                type: 'POST',
+                data: $(this).serialize(), // усі поля форми одним рядком
+                success: function (vidpovidServera) {
+                    // Показуємо відповідь сервера під формою
+                    $('#vidpovid').html(vidpovidServera).fadeIn();
+
+                    // Якщо запис успішний — очищаємо форму
+                    if ($('#vidpovid .uspikh').length > 0) {
+                        $('#anketa')[0].reset();
+                    }
+
+                    // Прокручуємо сторінку до відповіді
+                    $('html, body').animate({ scrollTop: $('#vidpovid').offset().top - 20 }, 500);
+                },
+                error: function () {
+                    $('#vidpovid').html('<p class="pomylky">Сервер не відповідає. Спробуйте пізніше.</p>').fadeIn();
+                },
+                complete: function () {
+                    knopka.prop('disabled', false).text('Записатися на квест');
+                }
+            });
+        });
+    });
+</script>
+
+
+</body>
+</html>

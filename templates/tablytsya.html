@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квест-кімната: динамічна таблиця</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Підключення бібліотеки jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<main class="kartka">
+    <nav class="menyu">
+        <a href="/">Запис на гру</a>
+        <a href="/zharty">Жарт дня</a>
+        <a href="/tablytsya" class="aktyvna">Таблиця (API)</a>
+    </nav>
+    <p class="pidzagolovok">Дані з сервера</p>
+    <h1>Динамічна <span class="akcent">таблиця</span></h1>
+    <p class="opys">Дані завантажуються з lab.vntu.org за допомогою jQuery без перезавантаження сторінки.</p>
+
+    <div class="knopky">
+        <button id="onovyty">Оновити дані</button>
+        <button id="sort-name">Сортувати за іменем</button>
+        <button id="sort-affiliation">Сортувати за фракцією</button>
+    </div>
+
+    <p class="status" id="status">Завантаження...</p>
+
+    <table>
+        <thead id="shapka"></thead>
+        <tbody id="ryadky"></tbody>
+    </table>
+</main>
+
+<script>
+    var adresaApi = 'http://lab.vntu.org/api-server/lab7.php';
+    var dani = []; // сюди зберігаємо отримані записи
+
+    // Перетворюємо відповідь сервера на масив записів
+    function otrymatyMasyv(vidpovid) {
+        if (typeof vidpovid === 'string') {
+            vidpovid = JSON.parse(vidpovid);
+        }
+        if (Array.isArray(vidpovid)) {
+            return vidpovid;
+        }
+        // Якщо сервер повернув об'єкт, шукаємо в ньому масив
+        for (var kluch in vidpovid) {
+            if (Array.isArray(vidpovid[kluch])) {
+                return vidpovid[kluch];
+            }
+        }
+        return Object.values(vidpovid);
+    }
+
+    // Будуємо таблицю з масиву записів
+    function pokazatyTablytsyu() {
+        $('#shapka').empty();
+        $('#ryadky').empty();
+        if (dani.length === 0) {
+            return;
+        }
+
+        // Назви стовпців беремо з полів першого запису
+        var stovptsi = Object.keys(dani[0]);
+        var shapka = $('<tr>').append($('<th>').text('№'));
+        $.each(stovptsi, function (i, nazva) {
+            shapka.append($('<th>').text(nazva));
+        });
+        $('#shapka').append(shapka);
+
+        // Рядки таблиці (.text() захищає від HTML-коду в даних)
+        $.each(dani, function (nomer, zapys) {
+            var ryadok = $('<tr>').append($('<td>').text(nomer + 1));
+            $.each(stovptsi, function (i, nazva) {
+                ryadok.append($('<td>').text(zapys[nazva]));
+            });
+            $('#ryadky').append(ryadok);
+        });
+    }
+
+    // Завантажуємо дані з сервера ВНТУ
+    function zavantazhytyDani() {
+        $('#status').text('Завантаження...');
+
+        $.ajax({
+            url: adresaApi,
+            type: 'GET',
+            dataType: 'json',
+            success: function (vidpovid) {
+                dani = otrymatyMasyv(vidpovid);
+                pokazatyTablytsyu();
+                $('#status').text('Дані з сервера оновлено о ' + new Date().toLocaleTimeString('uk-UA'));
+            },
+            error: function () {
+                // Якщо сервер ВНТУ недоступний — беремо резервний файл
+                $.getJSON('/static/rezerv.json', function (rezerv) {
+                    dani = rezerv;
+                    pokazatyTablytsyu();
+                    $('#status').text('Сервер lab.vntu.org недоступний, показано резервні дані з static/rezerv.json');
+                });
+            }
+        });
+    }
+
+    // Сортування за вказаним полем (name або affiliation)
+    function sortuvaty(pole) {
+        dani.sort(function (a, b) {
+            return String(a[pole]).localeCompare(String(b[pole]));
+        });
+        pokazatyTablytsyu();
+    }
+
+    $(document).ready(function () {
+        zavantazhytyDani();
+        $('#onovyty').click(zavantazhytyDani);
+        $('#sort-name').click(function () { sortuvaty('name'); });
+        $('#sort-affiliation').click(function () { sortuvaty('affiliation'); });
+    });
+</script>
+
+</body>
+</html>
